@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { getAllListings, deleteListing, setListingSold } from "../services/listingsService";
 import ListingCard from "../components/ListingCard";
 import Loader from "../components/Loader";
+import Hero from "../components/Hero";
 
 export default function Home() {
   const { user } = useAuth();
@@ -38,23 +39,24 @@ export default function Home() {
   const shown = listings
     .filter((l) => (l.title + " " + l.description).toLowerCase().includes(search.toLowerCase()))
     .filter((l) => !(hideSold && l.sold))
-    .sort((a, b) => Number(!!a.sold) - Number(!!b.sold)); // available items first
+    .sort((a, b) => Number(!!a.sold) - Number(!!b.sold));
 
   if (loading) return <Loader text="Loading listings..." />;
   if (error) return <p className="rounded bg-red-100 p-3 text-red-700">{error}</p>;
 
   return (
     <div>
-      <input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search items..."
-        className="mb-3 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-      />
-      <label className="mb-4 flex items-center gap-2 text-sm text-gray-700">
-        <input type="checkbox" checked={hideSold} onChange={(e) => setHideSold(e.target.checked)} />
-        Hide sold items
-      </label>
+      <Hero search={search} setSearch={setSearch} total={listings.length} />
+
+      <div id="listings" className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl font-bold">
+          {search ? `Results for "${search}"` : "Latest items"}
+        </h2>
+        <label className="flex items-center gap-2 text-sm text-gray-700">
+          <input type="checkbox" checked={hideSold} onChange={(e) => setHideSold(e.target.checked)} />
+          Hide sold items
+        </label>
+      </div>
 
       {shown.length === 0 ? (
         <p className="py-10 text-center text-gray-500">No items to show.</p>
