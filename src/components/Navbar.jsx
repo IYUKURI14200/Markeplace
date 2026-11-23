@@ -12,15 +12,15 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="bg-blue-600 text-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+    <nav className="sticky top-0 z-50 bg-blue-600 text-white shadow-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
         <Link to="/" className="text-xl font-bold">🛒 Marketplace</Link>
-        <div className="flex items-center gap-4 text-sm">
+        <div className="flex items-center gap-3 text-sm sm:gap-4">
           {user ? (
             <>
               <Link to="/my-listings" className="hover:underline">My Listings</Link>
-              <Link to="/listings/new" className="rounded bg-white px-3 py-1 font-semibold text-blue-600">+ Sell</Link>
-              <span className="hidden sm:inline">{user.displayName || user.email}</span>
+              <Link to="/listings/new" className="rounded bg-white px-3 py-1 font-semibold text-blue-600 hover:bg-blue-50">+ Sell</Link>
+              <span className="hidden max-w-40 truncate sm:inline">{user.displayName || user.email}</span>
               <button onClick={handleLogout} className="rounded bg-blue-800 px-3 py-1 hover:bg-blue-900">
                 Log out
               </button>

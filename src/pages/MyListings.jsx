@@ -45,7 +45,7 @@ export default function MyListings() {
           <Link to="/listings/new" className="text-blue-600 underline">Sell something</Link>
         </p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
           {listings.map((l) => (
             <ListingCard
               key={l.id}
