@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { formatPrice } from "../utils/formatPrice";
 
 export default function ListingCard({ listing, isOwner, onDelete, onToggleSold }) {
   const sold = !!listing.sold;
@@ -31,9 +32,7 @@ export default function ListingCard({ listing, isOwner, onDelete, onToggleSold }
         <h2 className={`truncate text-base font-bold ${sold ? "text-gray-400 line-through" : ""}`}>
           {listing.title}
         </h2>
-        <p className="text-lg font-semibold text-blue-600">
-          ${Number(listing.price).toLocaleString()}
-        </p>
+        <p className="text-lg font-semibold text-blue-600">{formatPrice(listing.price)}</p>
         <p className="mb-2 line-clamp-2 flex-1 text-sm text-gray-600">{listing.description}</p>
         <p className="mb-3 truncate text-xs text-gray-500">Seller: {listing.ownerName}</p>
 

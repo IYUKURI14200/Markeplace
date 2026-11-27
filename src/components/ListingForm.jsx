@@ -35,7 +35,7 @@ export default function ListingForm({ initial, onSubmit, submitLabel }) {
     if (!form.title.trim()) e.title = "Title is required.";
     if (!form.description.trim()) e.description = "Description is required.";
     if (form.price === "" || Number(form.price) < 0 || isNaN(Number(form.price)))
-      e.price = "Enter a valid price.";
+      e.price = "Enter a valid price in RWF.";
     setErrors(e);
     if (Object.keys(e).length) return;
     try {
@@ -54,7 +54,7 @@ export default function ListingForm({ initial, onSubmit, submitLabel }) {
     <form onSubmit={handleSubmit} noValidate className="mx-auto max-w-lg rounded-xl bg-white p-6 shadow">
       {errors.form && <p className="mb-4 rounded bg-red-100 p-2 text-red-700">{errors.form}</p>}
       <FormInput label="Title" name="title" value={form.title} onChange={handleChange} error={errors.title} />
-      <FormInput label="Price" name="price" type="number" value={form.price} onChange={handleChange} error={errors.price} />
+      <FormInput label="Price (RWF)" name="price" type="number" value={form.price} onChange={handleChange} error={errors.price} />
       <div className="mb-4">
         <label className="mb-1 block text-sm font-medium text-gray-700">Description</label>
         <textarea
